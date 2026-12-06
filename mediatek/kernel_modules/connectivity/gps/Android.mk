@@ -26,10 +26,8 @@ ifneq ($(wildcard $(LOCAL_PATH_INCLUDE)/gps_pwr),)
 include $(LOCAL_PATH_INCLUDE)/gps_pwr/Android.mk
 endif
 
-$(warning GPS_CHIP_ID = common)
 else
 
-$(warning GPS_CHIP_ID != common)
 LOCAL_PATH := $(call my-dir)
 
 ifeq ($(MTK_GPS_SUPPORT), yes)
