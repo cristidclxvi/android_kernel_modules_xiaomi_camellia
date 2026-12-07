@@ -6931,7 +6931,18 @@ void p2pFuncSwitchSapChannel(
 			eStaBand, ucStaChannelNum,
 			ucBssIdx, &rRfChnlInfo);
 
-		if (wlanGetSupportNss(prAdapter, prP2pBssInfo->ucBssIndex) > 1)
+		/*
+		 * A 1 NSS SAP used to stay where it was. On a single radio
+		 * that leaves the STA and SAP channels time-sliced (MCC): on
+		 * camellia (1x1, DBDC disabled) about 1 Mbit/s through the
+		 * hotspot and 130 to 210 ms on the STA link. The switch
+		 * itself works there, and a connected client follows the
+		 * CSA. So a 1 NSS SAP follows the STA within the band. A
+		 * move to another band is left to the framework, which
+		 * restarts the AP, since hostapd has to change hw_mode.
+		 */
+		if (wlanGetSupportNss(prAdapter, prP2pBssInfo->ucBssIndex) > 1
+			|| eStaBand == eSapBand)
 			if (fgIsStaDfs) {
 					DBGLOG(P2P, INFO, "Sta is dfs channel, Not Switch.\n");
 			} else {
@@ -6941,7 +6952,7 @@ void p2pFuncSwitchSapChannel(
 			}
 		else
 			DBGLOG(P2P, INFO,
-				"Do not change SAP channel if 1 NSS\n");
+				"1 NSS: SAP stays off the STA band, framework restarts it\n");
 
 	}
 
